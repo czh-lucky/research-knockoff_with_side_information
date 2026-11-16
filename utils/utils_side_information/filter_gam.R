@@ -62,9 +62,9 @@ filter_gam <- function(W,z,df = 5, alpha =0.1,offset=1,reveal_prop = 0.1,mute = 
     fdr = ordered_alpha[talpha]
     while(fdphat>fdr && length(unrevealed_id)>=1){
       if(dim(z)[2]==1){
-        mdl  =gam(revealed_sign~ns(z,df) + abs(W),family = "binomial")
+        mdl  =gam::gam(revealed_sign~ns(z,df) + abs(W),family = "binomial")
       }else{
-        mdl  =gam(revealed_sign~ ns(z[,1],df)+ns(z[,2],df)+abs(W),family = "binomial")
+        mdl  =gam::gam(revealed_sign~ ns(z[,1],df)+ns(z[,2],df)+abs(W),family = "binomial")
       }
       fitted.pval = mdl$fitted.values[unrevealed_id]
       
