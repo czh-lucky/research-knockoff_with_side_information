@@ -61,10 +61,38 @@ filter_EM <- function(W,U,alpha = 0.1,offset = 1,mute = TRUE,df = 3,R=1,reveal_p
   delta0 = sum(W==0)/p*sum(W<=0)/p
   delta1 = sum(W==0)/p*sum(W>0)/p
   t = logis(W_revealed)
-  mu_0 =  rep(-log(logis(mean(W_revealed[W_revealed<0]))),p)
-  mu_1 = rep(-log(logis(mean(W_revealed[W_revealed>0]))),p)
-  mu_1[W==0] = log(2)
-  mu_0[W==0] = log(2)
+  
+  ###########################
+  ### Correct here
+  ###########################
+  # Only use the statistics whose signs have been revealed
+  W_init <- W_revealed[revealed_id]
+  
+  W_neg <- W_init[W_init < 0]
+  W_pos <- W_init[W_init > 0]
+  
+  # Initialize mu_0 and mu_1
+  mu_0_init <- if (length(W_neg) > 0) {
+    -plogis(mean(W_neg), log.p = TRUE)
+  } else {
+    1
+  }
+  
+  mu_1_init <- if (length(W_pos) > 0) {
+    -plogis(mean(W_pos), log.p = TRUE)
+  } else {
+    0.5
+  }
+  
+  mu_0 <- rep(mu_0_init, p)
+  mu_1 <- rep(mu_1_init, p)
+  
+  mu_0[W == 0] <- log(2)
+  mu_1[W == 0] <- log(2)
+  ###########################
+  ### Correct here
+  ###########################
+  
   H = rep(eps,p)
   y0 = -log(t)
   y1 = -log(t)
