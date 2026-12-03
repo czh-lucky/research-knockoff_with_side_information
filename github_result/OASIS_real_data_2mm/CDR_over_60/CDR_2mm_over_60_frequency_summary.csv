@@ -1,0 +1,6 @@
+method,mean_selected,max_frequency,n_over_10,n_over_30,n_over_50
+vanilla,1.2,0.15,5,0,0
+adakn_glm,0.99,0.12,5,0,0
+adakn_gam,0.89,0.12,2,0,0
+adakn_rf,1.59,0.14,6,0,0
+adakn_em,0.41000000000000003,0.03,0,0,0
